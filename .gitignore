@@ -6,3 +6,6 @@ __pycache__/
 .pytest_cache/
 .cache/
 *.log
+*.wav
+*.webm
+*.sqlite3*
