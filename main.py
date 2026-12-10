@@ -20,6 +20,14 @@ def main():
     )
 
     parser.add_argument(
+        "-q",
+        "--quality",
+        choices=["low", "medium", "high", "lossless"],
+        default="high",
+        help="Playback quality (default: high)",
+    )
+
+    parser.add_argument(
         "--no-play",
         action="store_true",
         help="Resolve the track without starting playback",
@@ -37,6 +45,7 @@ def main():
     print(f"Track:   {track['name']}")
     print(f"Artist:  {', '.join(track['artists'])}")
     print(f"Album:   {track['album']}")
+    print(f"Quality: {args.quality}")
 
     if not best:
         print("\nNo YouTube matches found.")
@@ -50,12 +59,12 @@ def main():
     print(f"URL:     {best['url']}")
 
     if best["score"] < 0.65:
-        print("\nWarning: Low-confidence match. Verify before playing.")
+        print("\nWarning: Low-confidence match.")
 
     if args.no_play:
         return
 
-    play(best["url"])
+    play(best["url"], args.quality)
 
 
 if __name__ == "__main__":
